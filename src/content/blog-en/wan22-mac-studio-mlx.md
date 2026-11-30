@@ -16,6 +16,8 @@ heroImage: ../blog/wan22-mac-studio-mlx/wan22-cover-en.jpg
 ---
 
 > Part of my notes on building a Korean folk-tale (yadam) narration channel.
+>
+> Update (2026-11-30): Muse and Grok do most of my video work now. Wan2.2 is in the pipeline as a fallback, but I barely use it. On a 32GB Mac Studio a 10-second clip takes 16 minutes and swaps, and the quality is below the hosted services. Please read this post as a test log of running it on a Mac.
 
 [The previous post](/en/blog/muse-image-pipeline-ego-lite/) was about hooking Muse into my video pipeline through browser automation. After that, I tried running the video model Wan2.2 locally. At first I planned to run it with ComfyUI on an RTX 3090. In the end I did it on the Mac Studio I already use (M2 Max, 32GB of memory). This is a record of tests from November 26, 2026.
 

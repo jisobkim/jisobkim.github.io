@@ -128,4 +128,4 @@ if min(size) < MIN_SIDE:
 
 11월 16일에 Muse를 충전하면서 기본 순서를 다시 Muse 먼저(`muse,grok`)로 돌렸다.
 
-그 뒤 11월 하순에 그림과 나레이터 낭독, 인물 움직임을 Mac Studio(M2 Max, 32GB)의 로컬 모델로 옮겼다. Wan 2.2도 RTX 3090 대신 Mac Studio에서 돌렸다. 자세한 내용은 [다음 글](/blog/wan22-mac-studio-mlx/)에 적었다.
+그 뒤 11월 하순에 그림과 나레이터 낭독을 Mac Studio(M2 Max, 32GB)의 로컬 모델로 옮겼다. 영상화는 지금도 Muse와 그록이 주력이다. 로컬 영상 모델 Wan 2.2도 Mac Studio에서 시험해 봤는데, 그 기록은 [다음 글](/blog/wan22-mac-studio-mlx/)에 적었다.

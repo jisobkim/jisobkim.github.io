@@ -139,4 +139,4 @@ Frames redrawn by Gemini are softer and lower in contrast than the original. Whe
 
 The running motion is still the original. The input image is a standing pose, so grid editing could not move the legs. I would need a separate input image built from the frames of the running row.
 
-I wrote about hooking a web image service into a pipeline with browser automation in [this post](/en/blog/muse-image-pipeline-ego-lite/), and about animating images with a local video model in [this post](/en/blog/wan22-mac-studio-mlx/).
+I wrote about hooking a web image service into a pipeline with browser automation in [this post](/en/blog/muse-image-pipeline-ego-lite/), and about testing a local video model in [this post](/en/blog/wan22-mac-studio-mlx/).

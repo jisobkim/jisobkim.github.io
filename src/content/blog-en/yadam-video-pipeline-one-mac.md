@@ -16,7 +16,7 @@ tags:
 heroImage: ../blog/yadam-video-pipeline-one-mac/yadam-pipeline-cover-en.jpg
 ---
 
-> I am building a channel in code that narrates yadam (Korean folk tales) for listeners in their 60s to 80s who leave it playing in the background. How I picked the voice is in [Comparing 8 free TTS engines](/en/blog/yadam-02-free-tts-pick/), and the local video model is in [Wan2.2 on a Mac Studio](/en/blog/wan22-mac-studio-mlx/).
+> I am building a channel in code that narrates yadam (Korean folk tales) for listeners in their 60s to 80s who leave it playing in the background. How I picked the voice is in [Comparing 8 free TTS engines](/en/blog/yadam-02-free-tts-pick/), and my test of a local video model is in [Wan2.2 on a Mac Studio](/en/blog/wan22-mac-studio-mlx/).
 
 In early November I decided to make videos where an hour of narration plays over a few dozen pictures. The goal was for one Mac Studio (M2 Max 32GB) to handle the script, narration, pictures, render, thumbnail, and upload. This post is the skeleton of that pipeline, and the order in which I took human hands out of it over three weeks.
 
@@ -73,7 +73,7 @@ On failure it retries twice more, after 10 and 20 minutes. If the third try also
 
 ![Per-stage progress table on the queue board (as of 2026-11-28 10:06)](<../blog/yadam-video-pipeline-one-mac/yadam-queue-board-en.png>)
 
-Later, when I brought in a local image model and a local video model, one more lock appeared. Wan2.2 uses up to 41GB of memory for a single 10-second clip. On a 32GB Mac it swaps even when running alone. So local model jobs take `state/heavy.lock` with `flock` and share time with render and TTS. Character loops are built ahead of time by a separate launchd job at 01:00 at night.
+Later, when I brought in a local image model and also tested a local video model (Wan2.2), one more lock appeared. Muse and Grok still do most of the video work, and I barely use Wan2.2. But when it does run, a single 10-second clip uses up to 41GB of memory, and on a 32GB Mac it swaps even when running alone. So local model jobs take `state/heavy.lock` with `flock` and share time with render and TTS. Character loops are built ahead of time by a separate launchd job at 01:00 at night.
 
 ## Removing human checks one by one
 

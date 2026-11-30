@@ -129,4 +129,4 @@ I also record the remaining tokens. Before and after a job, I ask Muse how many 
 
 On November 16 I topped up Muse and switched the default order back to Muse first (`muse,grok`).
 
-After that, in late November, I moved image generation, narrator voice, and character motion to local models on a Mac Studio (M2 Max, 32GB). I also ran Wan 2.2 on the Mac Studio instead of an RTX 3090. The details are in the [next post](/en/blog/wan22-mac-studio-mlx/).
+After that, in late November, I moved image generation and the narrator voice to local models on a Mac Studio (M2 Max, 32GB). Muse and Grok still do most of the video work. I also tested the local video model Wan 2.2 on the Mac Studio, and wrote that up in the [next post](/en/blog/wan22-mac-studio-mlx/).

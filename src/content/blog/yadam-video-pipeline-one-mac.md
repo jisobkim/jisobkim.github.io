@@ -15,7 +15,7 @@ tags:
 heroImage: ./yadam-video-pipeline-one-mac/yadam-pipeline-cover.jpg
 ---
 
-> 60~80대가 틀어 두고 듣는 옛날이야기(야담) 낭독 채널을 코드로 만들고 있다. 목소리를 고른 이야기는 [무료 TTS 8개 비교](/blog/yadam-02-free-tts-pick/), 로컬 영상 모델은 [Mac Studio에서 Wan2.2](/blog/wan22-mac-studio-mlx/)에 적었다.
+> 60~80대가 틀어 두고 듣는 옛날이야기(야담) 낭독 채널을 코드로 만들고 있다. 목소리를 고른 이야기는 [무료 TTS 8개 비교](/blog/yadam-02-free-tts-pick/), 로컬 영상 모델을 시험한 이야기는 [Mac Studio에서 Wan2.2](/blog/wan22-mac-studio-mlx/)에 적었다.
 
 11월 초, 그림 수십 장 위로 한 시간짜리 낭독이 흐르는 영상을 만들기로 했다. 대본, 낭독, 그림, 렌더, 썸네일, 업로드까지 Mac Studio(M2 Max 32GB) 한 대가 돌리게 하는 것이 목표였다. 이 글은 그 파이프라인의 뼈대와, 3주 동안 사람 손을 하나씩 뺀 순서다.
 
@@ -72,7 +72,7 @@ launchd가 3분마다 `queue.py tick`을 부른다. tick은 편마다 다음 단
 
 ![큐 보드의 단계별 진행표 (2026-11-28 10:06 기준)](<./yadam-video-pipeline-one-mac/yadam-queue-board.png>)
 
-나중에 로컬 이미지 모델과 로컬 영상 모델을 들이면서 잠금이 하나 더 생겼다. Wan2.2는 10초 영상 하나에 메모리를 41GB까지 쓴다. 32GB 맥이라 혼자 돌아도 스왑을 쓴다. 그래서 로컬 모델 작업은 `state/heavy.lock`을 `flock`으로 잡고 돌아서 렌더·TTS와 시간을 나눠 쓴다. 캐릭터 루프는 밤 01:00에 launchd가 따로 미리 만든다.
+나중에 로컬 이미지 모델을 들이고 로컬 영상 모델(Wan2.2)도 시험하면서 잠금이 하나 더 생겼다. 영상화의 주력은 지금도 Muse와 그록이고 Wan2.2는 거의 쓰지 않는다. 그래도 한 번 돌면 10초 영상 하나에 메모리를 41GB까지 쓰고, 32GB 맥이라 혼자 돌아도 스왑을 쓴다. 그래서 로컬 모델 작업은 `state/heavy.lock`을 `flock`으로 잡고 돌아서 렌더·TTS와 시간을 나눠 쓴다.
 
 ## 사람 확인을 하나씩 걷어 내기
 
