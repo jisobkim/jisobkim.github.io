@@ -18,6 +18,8 @@ heroImage: ../blog/yadam-free-image-generators-hanbok/yadam-free-gen-cover-en.jp
 ---
 
 > I am building in code a channel that narrates yadam (Korean folk tales) for listeners in their 60s to 80s who leave it playing. The whole flow is in [A video pipeline on one Mac](/en/blog/yadam-video-pipeline-one-mac/).
+>
+> Update (2026-11-30): The evening this post went up, I stopped using pictures from the local model (klein). Its style looked off next to the existing pictures, and at 4 minutes per image it held up the art step. The supporting cast now uses the free GPT and Gemini pictures as they are, without face swaps. The face-swap part below is a record of what I did until then.
 
 One episode has several character pictures. The lead is drawn fresh for each episode, but supporting roles like the tavern keeper, the constable, or the farmhand reuse people drawn in earlier episodes. The more actors I can reuse, the fewer new pictures I need. On November 30 I decided to fill this list of supporting actors a little each day using only free limits.
 
