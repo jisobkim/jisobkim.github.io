@@ -1,6 +1,7 @@
 ---
 import { type Lang, SITE_TITLE, UI, prefix } from '../consts';
 import HeaderLink from './HeaderLink.astro';
+import Icon from './Icon.astro';
 
 interface Props {
 	lang?: Lang;
@@ -10,68 +11,29 @@ interface Props {
 const { lang = 'ko', alt } = Astro.props;
 const other: Lang = lang === 'ko' ? 'en' : 'ko';
 const switchHref = alt ?? UI[other].home;
+const p = prefix(lang);
 ---
 
-<header>
-	<nav>
-		<h2>
-			<a href={UI[lang].home}>{SITE_TITLE}</a>
-		</h2>
-		<div class="internal-links">
-			<HeaderLink href={UI[lang].home}>Home</HeaderLink>
-			<HeaderLink href={`${prefix(lang)}/about`}>About</HeaderLink>
-			<a href={switchHref} hreflang={other} onclick={`localStorage.setItem('lang','${other}')`}>{UI[lang].switchLabel}</a>
+<header class="z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur md:sticky md:top-0">
+	<nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2.5 sm:px-6">
+		<a href={UI[lang].home} class="inline-flex items-center gap-2 py-1 text-[0.95rem] font-extrabold tracking-wide text-slate-900 no-underline hover:text-slate-900">
+			<span class="grid size-7 place-items-center rounded-md bg-slate-900 text-[0.7rem] font-black text-white">JK</span>
+			{SITE_TITLE}
+		</a>
+		<div class="-mx-2 flex w-full items-center gap-0.5 overflow-x-auto whitespace-nowrap md:w-auto">
+			<HeaderLink href={`${p}/series`} icon="layout-grid">{UI[lang].series}</HeaderLink>
+			<HeaderLink href={`${p}/tools/nfc-nfd`} icon="tool">{UI[lang].tools}</HeaderLink>
+			<HeaderLink href={lang === 'en' ? '/weaverlet/' : '/weaverlet/ko/'} icon="notebook">Weaverlet</HeaderLink>
+			<HeaderLink href={`${p}/about`} icon="user">About</HeaderLink>
+			<a
+				href={switchHref}
+				hreflang={other}
+				onclick={`localStorage.setItem('lang','${other}')`}
+				class="ml-1 inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 text-[0.85rem] text-slate-600 no-underline hover:border-slate-300 hover:text-slate-900"
+			>
+				<Icon name="language" size={16} />
+				{UI[lang].switchLabel}
+			</a>
 		</div>
 	</nav>
 </header>
-<style>
-	header {
-		margin: 0;
-		padding: 0 1em;
-		background: #fff;
-		border-bottom: 1px solid rgb(var(--gray-light));
-	}
-	nav {
-		width: 720px;
-		max-width: 100%;
-		margin: auto;
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-		letter-spacing: 0.02em;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
-	nav {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-	nav a {
-		padding: 1em 0.5em;
-		color: rgb(var(--gray));
-		text-decoration: none;
-	}
-	nav a:hover,
-	nav a.active {
-		color: var(--accent);
-		text-decoration: none;
-	}
-	nav h2 a {
-		padding-left: 0;
-		color: rgb(var(--black));
-	}
-	.social-links,
-	.social-links a {
-		display: flex;
-	}
-	@media (max-width: 720px) {
-		.social-links {
-			display: none;
-		}
-	}
-</style>

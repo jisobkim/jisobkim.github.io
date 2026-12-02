@@ -1,110 +1,56 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { type Lang, SITE_TITLE, UI, prefix } from '../consts';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import { type Lang, SERIES, type SeriesId, SITE_TITLE, UI, prefix, seriesOf } from '../consts';
 
 const { lang = 'ko' } = Astro.props as { lang?: Lang };
 const other: Lang = lang === 'ko' ? 'en' : 'ko';
 const posts = (await getCollection(lang === 'en' ? 'blogEn' : 'blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+const counts = (['dev', 'yadam', 'weaverlet'] as SeriesId[]).map((id) => ({ id, n: posts.filter((p) => seriesOf(p.id) === id).length }));
+const intro =
+	lang === 'en'
+		? 'I write down development problems I ran into and how I worked them out. Only things I actually ran, with numbers from logs and commits.'
+		: '직접 부딪힌 개발 문제와 푼 과정을 적습니다. 직접 돌려 본 것만, 로그와 커밋에서 확인한 숫자로 씁니다.';
 ---
 
 <!doctype html>
 <html lang={lang}>
 	<head>
 		<BaseHead title={SITE_TITLE} description={UI[lang].description} lang={lang} alt={UI[other].home} />
-		<style>
-			ul {
-				list-style: none;
-				margin: 0;
-				padding: 0;
-			}
-			li + li {
-				border-top: 1px solid rgb(var(--gray-light));
-			}
-			li a {
-				display: flex;
-				gap: 1.5rem;
-				align-items: center;
-				padding: 1.5rem 0;
-				color: inherit;
-				text-decoration: none;
-			}
-			.text {
-				flex: 1;
-				min-width: 0;
-			}
-			.title {
-				margin: 0 0 0.4rem;
-				font-size: 1.2em;
-			}
-			li a:hover .title {
-				color: var(--accent);
-			}
-			.desc {
-				display: -webkit-box;
-				-webkit-line-clamp: 2;
-				-webkit-box-orient: vertical;
-				overflow: hidden;
-				margin: 0 0 0.5rem;
-				color: rgb(var(--gray-dark));
-			}
-			.meta {
-				margin: 0;
-				color: rgb(var(--gray));
-				font-size: 0.85em;
-			}
-			.thumb {
-				flex: none;
-				width: 30%;
-				max-width: 200px;
-				height: auto;
-				aspect-ratio: 16 / 9;
-				object-fit: cover;
-				border-radius: 6px;
-				border: 1px solid rgb(var(--gray-light));
-			}
-			@media (max-width: 720px) {
-				li a {
-					flex-direction: column-reverse;
-					align-items: stretch;
-					gap: 0.9rem;
-				}
-				.thumb {
-					width: 100%;
-					max-width: none;
-				}
-			}
-		</style>
 	</head>
 	<body>
 		<Header lang={lang} alt={UI[other].home} />
-		<main>
-			<section>
-				<ul>
-					{posts.map((post) => (
-						<li>
-							<a href={`${prefix(lang)}/blog/${post.id}/`}>
-								<div class="text">
-									<h2 class="title">{post.data.title}</h2>
-									<p class="desc">{post.data.description}</p>
-									<p class="meta">
-										<FormattedDate date={post.data.pubDate} />
-										{post.data.tags.length > 0 && ` · ${post.data.tags.slice(0, 3).join(', ')}`}
-									</p>
-								</div>
-								{post.data.heroImage && (
-									<Image class="thumb" width={720} height={405} src={post.data.heroImage} alt="" />
-								)}
-							</a>
-						</li>
+		<main class="mx-auto max-w-6xl px-4 sm:px-6">
+			<section class="py-12 sm:py-16">
+				<p class="text-sm font-semibold tracking-wide text-accent">JISUB KIM</p>
+				<h1 class="mt-2 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">{SITE_TITLE}</h1>
+				<p class="mt-4 max-w-2xl text-slate-600">{intro}</p>
+				<div class="mt-6 flex flex-wrap gap-2">
+					{counts.map((c) => (
+						<a href={`${prefix(lang)}/series/#${c.id}`} class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-600 no-underline hover:border-slate-300 hover:text-slate-900">
+							<Icon name="folders" size={15} />
+							{SERIES[c.id][lang]}
+							<span class="text-slate-400">{c.n}</span>
+						</a>
 					))}
-				</ul>
+					<a href={`${prefix(lang)}/tools/nfc-nfd`} class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-600 no-underline hover:border-slate-300 hover:text-slate-900">
+						<Icon name="tool" size={15} />
+						{lang === 'en' ? 'NFC/NFD checker' : 'NFC/NFD 확인기'}
+					</a>
+				</div>
+			</section>
+			<section>
+				<h2 class="mb-5 flex items-center gap-2 text-lg font-bold text-slate-900">
+					<Icon name="clock" size={18} />
+					{lang === 'en' ? 'Latest posts' : '최근 글'}
+				</h2>
+				<PostList posts={posts} lang={lang} />
 			</section>
 		</main>
 		<Footer lang={lang} />

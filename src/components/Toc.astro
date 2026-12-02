@@ -1,0 +1,59 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { Lang } from '../consts';
+import Icon from './Icon.astro';
+
+interface Props {
+	headings: MarkdownHeading[];
+	lang?: Lang;
+	variant: 'side' | 'inline';
+}
+
+const { headings, lang = 'ko', variant } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const label = lang === 'en' ? 'On this page' : '목차';
+---
+
+{
+	variant === 'side' ? (
+		<nav aria-label={label} class="toc text-[0.85rem]">
+			<p class="mb-3 flex items-center gap-1.5 font-semibold text-slate-900">
+				<Icon name="list" size={16} />
+				{label}
+			</p>
+			<ul class="space-y-1 border-l border-slate-200">
+				{items.map((h) => (
+					<li>
+						<a
+							href={`#${h.slug}`}
+							data-toc={h.slug}
+							class:list={[
+								'-ml-px block border-l-2 border-transparent py-1 leading-snug text-slate-500 no-underline hover:text-slate-900 data-active:border-accent data-active:font-semibold data-active:text-accent',
+								h.depth === 3 ? 'pl-6' : 'pl-3',
+							]}
+						>
+							{h.text}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+	) : (
+		<details class="mb-8 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-[0.92rem]">
+			<summary class="flex cursor-pointer list-none items-center gap-1.5 font-semibold text-slate-800">
+				<Icon name="list" size={16} />
+				{label}
+				<Icon name="chevron-down" size={16} class="ml-auto text-slate-400" />
+			</summary>
+			<ul class="mt-2 space-y-1">
+				{items.map((h) => (
+					<li class:list={[h.depth === 3 && 'pl-4']}>
+						<a href={`#${h.slug}`} class="text-slate-600 no-underline hover:text-slate-900">
+							{h.text}
+						</a>
+					</li>
+				))}
+			</ul>
+		</details>
+	)
+}

@@ -1,0 +1,19 @@
+---
+// Tabler Icons(outline)를 빌드 때 SVG로 넣는다. 쓰는 아이콘만 읽어 페이지에 붙는다
+interface Props {
+	name: string;
+	class?: string;
+	size?: number;
+}
+
+const { name, class: className = '', size = 18 } = Astro.props;
+const icons = import.meta.glob<string>('/node_modules/@tabler/icons/icons/outline/*.svg', { query: '?raw', import: 'default' });
+const load = icons[`/node_modules/@tabler/icons/icons/outline/${name}.svg`];
+if (!load) throw new Error(`Tabler 아이콘 없음: ${name}`);
+const svg = (await load())
+	.replace(/width="24"/, `width="${size}"`)
+	.replace(/height="24"/, `height="${size}"`)
+	.replace(/class="[^"]*"/, `class="shrink-0 ${className}" aria-hidden="true"`);
+---
+
+<Fragment set:html={svg} />
