@@ -1,0 +1,113 @@
+---
+import type { Lang } from '../consts';
+import Icon from './Icon.astro';
+
+const { lang = 'ko' } = Astro.props as { lang?: Lang };
+const t = {
+	ko: {
+		label: '확인할 글자나 파일 이름을 붙여 넣으세요',
+		placeholder: '예: 한글 폴더',
+		sample: 'NFD 예시 넣기',
+		toNfc: 'NFC로 바꿔 복사',
+		toNfd: 'NFD로 바꿔 복사',
+		copied: '복사했습니다',
+		state: '상태',
+		length: '코드 포인트 수',
+		input: '입력',
+		empty: '글자를 넣으면 결과가 나옵니다.',
+		nfc: 'NFC (완성형). 대부분의 앱과 웹에서 그대로 쓰는 형태입니다.',
+		nfd: 'NFD (자모 분리형). 자모가 낱낱이 저장되어 있습니다. 비교·검색에서 다른 글자로 취급될 수 있습니다.',
+		mixed: 'NFC와 NFD가 섞여 있습니다. 한쪽으로 맞추는 것이 좋습니다.',
+		none: '정규화에 영향받는 글자가 없습니다(영문·숫자 등).',
+		cps: '코드 포인트 (자모 분리 글자는 주황색)',
+	},
+	en: {
+		label: 'Paste text or a file name to check',
+		placeholder: 'e.g. 한글 폴더',
+		sample: 'Insert an NFD sample',
+		toNfc: 'Convert to NFC and copy',
+		toNfd: 'Convert to NFD and copy',
+		copied: 'Copied',
+		state: 'State',
+		length: 'Code points',
+		input: 'Input',
+		empty: 'Results appear once you enter text.',
+		nfc: 'NFC (precomposed). The form most apps and the web use as is.',
+		nfd: 'NFD (decomposed). Each Korean letter is stored as separate jamo. Comparison and search may treat it as different text.',
+		mixed: 'NFC and NFD are mixed. Converting to one form is safer.',
+		none: 'No characters affected by normalization (Latin letters, digits, etc.).',
+		cps: 'Code points (decomposed jamo in orange)',
+	},
+}[lang];
+---
+
+<div class="nfc-tool not-prose my-8 rounded-xl border border-slate-200 bg-slate-50/60 p-5" data-copied={t.copied} data-msgs={JSON.stringify({ nfc: t.nfc, nfd: t.nfd, mixed: t.mixed, none: t.none, empty: t.empty })}>
+	<label for="nfc-input" class="mb-2 block font-semibold text-slate-800">{t.label}</label>
+	<textarea id="nfc-input" rows="3" placeholder={t.placeholder} class="w-full rounded-lg border border-slate-300 bg-white p-3 text-base focus:border-accent focus:outline-none"></textarea>
+	<div class="my-3 flex flex-wrap items-center gap-2">
+		<button type="button" data-act="sample" class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-accent hover:text-accent"><Icon name="wand" size={15} />{t.sample}</button>
+		<button type="button" data-act="nfc" class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-accent hover:text-accent"><Icon name="copy" size={15} />{t.toNfc}</button>
+		<button type="button" data-act="nfd" class="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-accent hover:text-accent"><Icon name="copy" size={15} />{t.toNfd}</button>
+		<span class="flash text-sm text-accent" aria-live="polite"></span>
+	</div>
+	<dl class="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-[0.95rem]">
+		<dt class="font-semibold text-slate-800">{t.state}</dt>
+		<dd class="state m-0">{t.empty}</dd>
+		<dt class="font-semibold text-slate-800">{t.length}</dt>
+		<dd class="len m-0">-</dd>
+	</dl>
+	<p class="cps-title mt-4 mb-2 text-sm text-slate-500">{t.cps}</p>
+	<div class="cps flex flex-wrap gap-1.5"></div>
+</div>
+
+<script>
+	const root = document.querySelector<HTMLElement>('.nfc-tool');
+	if (root) {
+		const msgs = JSON.parse(root.dataset.msgs ?? '{}');
+		const input = root.querySelector<HTMLTextAreaElement>('#nfc-input')!;
+		const state = root.querySelector<HTMLElement>('.state')!;
+		const len = root.querySelector<HTMLElement>('.len')!;
+		const cps = root.querySelector<HTMLElement>('.cps')!;
+		const flash = root.querySelector<HTMLElement>('.flash')!;
+		const jamo = (c: number): boolean => (c >= 0x1100 && c <= 0x11ff) || (c >= 0xa960 && c <= 0xa97f) || (c >= 0xd7b0 && c <= 0xd7ff);
+		const render = (): void => {
+			const s = input.value;
+			cps.textContent = '';
+			if (!s) {
+				state.textContent = msgs.empty;
+				len.textContent = '-';
+				return;
+			}
+			const isNfc = s === s.normalize('NFC');
+			const isNfd = s === s.normalize('NFD');
+			state.textContent = isNfc && isNfd ? msgs.none : isNfc ? msgs.nfc : isNfd ? msgs.nfd : msgs.mixed;
+			const n = (x: string): number => [...x].length;
+			len.textContent = `${n(s)} (NFC ${n(s.normalize('NFC'))}, NFD ${n(s.normalize('NFD'))})`;
+			for (const ch of [...s].slice(0, 300)) {
+				const c = ch.codePointAt(0)!;
+				const el = document.createElement('code');
+				el.textContent = `${ch === '\n' ? '⏎' : ch} U+${c.toString(16).toUpperCase().padStart(4, '0')}`;
+				el.className = `rounded px-1.5 py-0.5 font-mono text-xs ${jamo(c) ? 'bg-orange-100 text-orange-900' : 'bg-slate-200/70 text-slate-700'}`;
+				cps.append(el);
+			}
+		};
+		input.addEventListener('input', render);
+		root.addEventListener('click', async (e) => {
+			const act = (e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;
+			if (!act) return;
+			if (act === 'sample') {
+				input.value = '한글 폴더'.normalize('NFD');
+				render();
+				return;
+			}
+			const out = input.value.normalize(act === 'nfc' ? 'NFC' : 'NFD');
+			input.value = out;
+			render();
+			try {
+				await navigator.clipboard.writeText(out);
+				flash.textContent = root.dataset.copied ?? '';
+				setTimeout(() => (flash.textContent = ''), 1500);
+			} catch {}
+		});
+	}
+</script>

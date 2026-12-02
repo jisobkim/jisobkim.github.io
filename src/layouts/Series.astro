@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import { type Lang, SERIES, type SeriesId, UI, seriesOf } from '../consts';
+
+const { lang = 'ko' } = Astro.props as { lang?: Lang };
+const posts = (await getCollection(lang === 'en' ? 'blogEn' : 'blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const order: SeriesId[] = ['dev', 'yadam', 'weaverlet'];
+const groups = order.map((id) => ({ id, posts: posts.filter((p) => seriesOf(p.id) === id) })).filter((g) => g.posts.length);
+const title = lang === 'en' ? 'Posts by series' : '시리즈별 모아보기';
+const alt = lang === 'en' ? '/series/' : '/en/series/';
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<BaseHead title={`${title} | ${UI[lang].series}`} description={UI[lang].description} lang={lang} alt={alt} />
+	</head>
+	<body>
+		<Header lang={lang} alt={alt} />
+		<main class="mx-auto max-w-6xl px-4 sm:px-6">
+			<section class="py-12">
+				<h1 class="text-3xl font-extrabold text-slate-900">{title}</h1>
+				<ul class="mt-5 flex flex-wrap gap-2">
+					{groups.map((g) => (
+						<li>
+							<a href={`#${g.id}`} class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-600 no-underline hover:border-slate-300 hover:text-slate-900">
+								<Icon name="folders" size={15} />
+								{SERIES[g.id][lang]}
+								<span class="text-slate-400">{g.posts.length}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+			{groups.map((g) => (
+				<section id={g.id} class="mb-16 scroll-mt-24">
+					<h2 class="text-2xl font-bold text-slate-900">{SERIES[g.id][lang]}</h2>
+					<p class="mt-1 mb-6 text-slate-500">{lang === 'en' ? SERIES[g.id].enDesc : SERIES[g.id].koDesc}</p>
+					<PostList posts={g.posts} lang={lang} showSeries={false} />
+				</section>
+			))}
+		</main>
+		<Footer lang={lang} />
+	</body>
+</html>

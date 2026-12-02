@@ -2,12 +2,33 @@
 import Layout from '../layouts/BlogPost.astro';
 ---
 
-<Layout title="소개" description="JISUB KIM BLOG 소개" pubDate={new Date('2026-11-16')} alt="/en/about/">
-	<p>JISUB KIM입니다.</p>
+<Layout title="소개" description="JISUB KIM BLOG와 글쓴이 소개" pubDate={new Date('2026-11-16')} updatedDate={new Date('2026-12-01')} alt="/en/about/">
+	<p>JISUB KIM입니다. 웹 서비스를 만드는 개발자이고, 퇴근 뒤에는 Mac Studio 한 대로 이것저것 자동화합니다.</p>
 	<p>
-		일하다 막힌 것, 퇴근하고 이것저것 자동화하다 막힌 것을 적어 둡니다.
+		이 블로그에는 그러다 막힌 것과 푼 과정을 적습니다. 직접 돌려 본 것만 쓰고, 글에 나오는 숫자는 로그와 커밋, 화면에서 확인한 값입니다.
+		추측으로 채운 문장이 있으면 그렇다고 밝힙니다.
 	</p>
+
+	<h2>무엇을 쓰나</h2>
+	<ul>
+		<li><a href="/series/#dev">개발 적용기</a>: 도구와 모델을 실제 작업에 붙여 보고 남긴 기록</li>
+		<li><a href="/series/#yadam">야담 낭독 채널 제작기</a>: 옛날이야기 낭독 유튜브 채널을 대본부터 업로드까지 코드로 만드는 과정</li>
+		<li><a href="/series/#weaverlet">Weaverlet</a>: 혼자 만들어 Mac App Store에 낸 Markdown 노트 앱</li>
+	</ul>
+	<p>글을 쓰며 만든 작은 도구도 둡니다. 지금은 <a href="/tools/nfc-nfd/">한글 NFC/NFD 확인기</a>가 있습니다.</p>
+
+	<h2>만든 것</h2>
 	<p>
-		틀린 곳이 보이면 댓글이나 <a href="mailto:qn51z07734@gmail.com">메일</a>로 알려 주세요.
+		<a href="/weaverlet/ko/">Weaverlet</a>은 지금 쓰는 Markdown 폴더를 가져오기 없이 그대로 여는 Mac 노트 앱입니다.
+		Mac App Store에서 무료로 받을 수 있고, 15개 언어를 지원합니다.
 	</p>
+
+	<h2>다른 곳</h2>
+	<ul>
+		<li>GitHub: <a href="https://github.com/jisobkim" rel="noopener">jisobkim</a></li>
+		<li>X: <a href="https://x.com/qn51z" rel="noopener">@qn51z</a></li>
+		<li>note(일본어판): <a href="https://note.com/qn51z" rel="noopener">note.com/qn51z</a></li>
+	</ul>
+	<p>글은 한국어로 먼저 쓰고, 같은 내용을 <a href="/en/">영어</a>와 note의 일본어로 옮깁니다.</p>
+	<p>틀린 곳이 보이면 글의 댓글이나 <a href="/contact/">문의</a>로 알려 주세요.</p>
 </Layout>

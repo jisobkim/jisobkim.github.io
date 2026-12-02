@@ -1,0 +1,24 @@
+---
+import NfcTool from '../../../components/NfcTool.astro';
+import Layout from '../../../layouts/BlogPost.astro';
+---
+
+<Layout title="Korean NFC/NFD checker" description="Check whether text or a file name is NFC (precomposed) or NFD (decomposed), and convert it. Runs only in your browser." pubDate={new Date('2026-12-01')} lang="en" alt="/tools/nfc-nfd/">
+	<p>
+		The same Korean word can be stored in two ways. NFC stores each syllable as one character, and NFD stores its letters (jamo) separately.
+		They look identical on screen, but compare as different strings, so search can miss them and a program may not find a file with the same name.
+	</p>
+	<p>Paste text or a file name below to see which form it uses and convert it. Nothing you type is sent to a server.</p>
+
+	<NfcTool lang="en" />
+
+	<h2>Where it causes trouble</h2>
+	<p>
+		Korean file and folder names created on macOS can stay in NFD. When another program or model hands the name back in NFC, the two no longer match even though they look the same.
+		In my vault, 21 of 74 wiki pages had NFD names like this, so I normalize everything to NFC before comparing (<a href="/en/blog/jev-judgment-model-in-practice/">my notes on the Jev judgment model</a>).
+	</p>
+
+	<h2>Checking every name in a folder from the terminal</h2>
+	<p>If you have many files, this one-liner prints whether each name in a folder is NFC or NFD.</p>
+	<pre><code>python3 -c 'import os,sys,unicodedata as u; [print("NFD" if n != u.normalize("NFC", n) else "NFC", n) for n in os.listdir(sys.argv[1])]' .</code></pre>
+</Layout>
