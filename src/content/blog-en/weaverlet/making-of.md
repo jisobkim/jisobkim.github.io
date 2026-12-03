@@ -100,4 +100,5 @@ Accounts, note sync, and collaboration stay out of the first version. I will dec
 
 Weaverlet is free and collects nothing. It supports 13 languages. You can get to the App Store from the landing page.
 
+- Mac App Store: [Weaverlet](https://apps.apple.com/us/app/weaverlet-markdown-notes/id6833345636?mt=12)
 - Landing page: [qn51z.com/weaverlet](https://qn51z.com/weaverlet/)

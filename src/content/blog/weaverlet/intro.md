@@ -59,4 +59,4 @@ TestFlight 때 받은 요청도 들어갔다. Finder에서 파일을 창이나 D
 혼자 만드는 앱이라 써 보면 걸리는 곳이 분명히 있을 것이다. 불편한 점이나 이상한 번역이 보이면 댓글로 알려 주면 좋겠다.
 
 - 소개 페이지: [qn51z.com/weaverlet](https://qn51z.com/weaverlet/)
-- Mac App Store: [Weaverlet](https://apps.apple.com/app/id6833345636)
+- Mac App Store: [Weaverlet](https://apps.apple.com/us/app/weaverlet-markdown-notes/id6833345636?mt=12)

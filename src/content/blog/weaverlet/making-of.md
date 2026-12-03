@@ -99,4 +99,5 @@ TestFlight 내부 테스트 초대 메일은 오지 않았다. 내 App Store 계
 
 Weaverlet은 무료이고 아무것도 수집하지 않는다. 지원 언어는 13개다. 소개 페이지에서 App Store로 갈 수 있다.
 
+- Mac App Store: [Weaverlet](https://apps.apple.com/us/app/weaverlet-markdown-notes/id6833345636?mt=12)
 - 소개 페이지: [qn51z.com/weaverlet](https://qn51z.com/weaverlet/)

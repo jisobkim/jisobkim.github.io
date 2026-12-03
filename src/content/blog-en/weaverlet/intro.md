@@ -60,4 +60,4 @@ Two more things are candidates. One is a TestFlight request: drawing circles and
 Since I build this alone, you will likely hit rough spots. If something is inconvenient or a translation looks off, please let me know in the comments.
 
 - Landing page: [qn51z.com/weaverlet](https://qn51z.com/weaverlet/)
-- Mac App Store: [Weaverlet](https://apps.apple.com/app/id6833345636)
+- Mac App Store: [Weaverlet](https://apps.apple.com/us/app/weaverlet-markdown-notes/id6833345636?mt=12)

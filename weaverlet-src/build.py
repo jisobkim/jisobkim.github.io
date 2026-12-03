@@ -52,7 +52,8 @@ def page(lang: str, tpl: str, t: dict) -> str:
         "operatingSystem": "macOS 12 or later",
         "applicationCategory": "UtilitiesApplication",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "downloadUrl": "https://apps.apple.com/app/id6833345636",
+        "downloadUrl": "https://apps.apple.com/us/app/weaverlet-markdown-notes/id6833345636?mt=12",
+        "installUrl": "https://apps.apple.com/us/app/weaverlet-markdown-notes/id6833345636?mt=12",
         "url": url(lang),
         "image": og_img,
     }
