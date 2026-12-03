@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_TITLE, UI } from '../consts';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 5);
+const pill =
+	'inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-600 no-underline hover:border-slate-300 hover:text-slate-900';
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={`페이지를 찾을 수 없습니다 | ${SITE_TITLE}`} description="요청한 페이지가 없거나 주소가 바뀌었습니다." />
+		<meta name="robots" content="noindex" />
+	</head>
+	<body>
+		<Header />
+		<main class="mx-auto max-w-6xl px-4 sm:px-6">
+			<section class="py-12 sm:py-16">
+				<p class="text-sm font-semibold tracking-wide text-accent">404</p>
+				<h1 class="mt-2 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">페이지를 찾을 수 없습니다</h1>
+				<p class="mt-4 max-w-2xl text-slate-600">주소가 없거나 바뀌었습니다. 홈이나 아래 최근 글에서 찾아 주세요.</p>
+				<p class="mt-1 max-w-2xl text-slate-500" lang="en">This page could not be found.</p>
+				<div class="mt-6 flex flex-wrap gap-2">
+					<a href={UI.ko.home} class={pill}>
+						<Icon name="home" size={15} />
+						홈으로
+					</a>
+					<a href={UI.en.home} class={pill} hreflang="en" lang="en">
+						<Icon name="home" size={15} />
+						English home
+					</a>
+				</div>
+			</section>
+			<section>
+				<h2 class="mb-5 flex items-center gap-2 text-lg font-bold text-slate-900">
+					<Icon name="clock" size={18} />
+					최근 글
+				</h2>
+				<PostList posts={posts} />
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
