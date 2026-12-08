@@ -1,9 +1,9 @@
 ---
-title: 'Meta Muse invite code 37WNA7: what to know before the Korea launch, and how
-  I use it'
-description: A report says Meta's AI agent Muse may launch in Korea as early as December.
-  How I have been using it, and how to enter invite code 37WNA7 within 48 hours of
-  signing up for 1 billion tokens.
+title: 'Meta Muse is coming to Korea this month: notes from using it for illustrations,
+  and invite code 37WNA7'
+description: A report says Meta Muse may launch in Korea as early as December. Notes
+  from using it in Japan to draw characters for narrated videos, and invite code 37WNA7,
+  worth 1 billion tokens if entered within 48 hours of signing up.
 pubDate: '2026-12-08'
 tags:
 - Meta Muse
@@ -17,48 +17,44 @@ heroImage: ../blog/muse-invite-code/muse-invite-cover-en.jpg
 
 > This post contains my Muse invite code. If you enter it, both you and I receive Muse tokens.
 
-A Korean report says Meta's AI agent service Muse may come to Korea as early as this month. According to an [ETnews article on December 2](https://www.etnews.com/20261202000353), Muse launched in the US in September, then expanded to Japan and Singapore in October, and to Mexico, Australia and the UK in November. Meta is reportedly working with Korean platforms to launch "within this month". The same article notes that some expect a delay for technical reasons.
+A Korean report says Meta's AI agent Muse may come to Korea as early as this month. According to an [ETnews article on December 2](https://www.etnews.com/20261202000353), Muse launched in the US in September, then expanded to Japan and Singapore in October, and to Mexico, Australia and the UK in November. Meta is reportedly working with Korean platforms to launch "within this month". The article also notes it could slip for technical reasons.
 
-I have been using Muse for over a month. I mainly use it to draw character illustrations for narrated folk-tale videos. Many people will probably sign up once it opens in Korea, so here is how I use it and how to enter an invite code.
+I have been using Muse since it opened in Japan, drawing characters for narrated folk-tale videos. In mid-November I posted my invite code on note in Japanese, and five people have used it so far. With the Korea launch close, here is the same in English.
 
 **Invite code: 37WNA7**
 
-## What the invite code gives you
+## What the invite screen says
 
-The "Invite friends" screen in Muse says that if a friend uses your code in Settings within 48 hours of signing up, you and your friend each receive 1 billion Muse tokens.
+The Invite friends screen in Settings says: if a friend uses your code in Settings within 48 hours of signing up, you and your friend each get 1 billion Muse tokens. After 48 hours you cannot enter it. The code has a limited number of uses, and 25 are left as of today.
 
-There are two conditions. You have to enter it within 48 hours of signing up; after that you cannot. And both the person who enters the code and the person who invited them get 1 billion tokens. The code has a limited number of uses, and as I write this, 25 are left.
+At the bottom it shows "You received 5 billion Muse tokens. 5 friends used your code." One billion per person, so the numbers add up.
 
-What you get is extra AI usage inside Muse only. It is not money or a gift card, and it cannot be transferred or refunded.
+The tokens are usage inside Muse only. They are not money and cannot be transferred.
 
-## How I use it
+## How I use it for illustrations
 
-### Drawing characters
+The videos are set in late Joseon Korea, so I keep the period rules (clothing, hairstyles, allowed objects, things that must not appear) and the art style in one long instruction, and have Muse draw one character at a time.
 
-I add character illustrations to folk-tale videos set in late Joseon Korea. I give Muse a long instruction with period rules (clothing, hairstyles, which objects are allowed, what must not appear) and the art style, and have it draw one character at a time.
+Muse checks its own result after drawing. Below, I asked for "upper body from the knees up" and got a full-body figure. Muse pointed out first that the figure was 93.4% of the frame height against a 90% target, and that the green background was not pure `#00FF00`. Then it asked with buttons whether to redraw or keep it. (The UI is in Korean.)
 
-What I find useful is that Muse checks its own result after drawing. In the example below I asked for "upper body from the knees up", but it drew the full body, and Muse reported that itself. It even gives numbers for how much of the frame the figure takes up and for off-color green in the background. Then it lets me choose "Redraw from scratch" or "Use as is" with buttons. (The UI is in Korean.)
+![After drawing, Muse reports what went wrong and offers next steps as buttons (the UI is in Korean)](<../blog/muse-invite-code/muse-selfcheck-en.png>)
 
-![After drawing, Muse reports what went wrong by itself and offers next steps as buttons (the UI is in Korean)](<../blog/muse-invite-code/muse-selfcheck-en.png>)
-
-### Handing off work with a scheduled task
-
-I run a scheduled task (Heartbeat) every 30 minutes. It works through queued requests in order, and finished jobs show up as a work log under "Today" on the right.
+I also run a scheduled task (Heartbeat) every 30 minutes. It works through queued requests in order, and finished jobs show up under "Today".
 
 ![A scheduled task running every 30 minutes and today's work log (the UI is in Korean)](<../blog/muse-invite-code/muse-heartbeat-en.png>)
 
-How I wired this into a video pipeline in code is in [Building an image pipeline on Muse without an API](/en/blog/muse-image-pipeline-ego-lite/).
+How the pipeline drives this screen with browser automation is in [Building an image pipeline on Muse without an API](/en/blog/muse-image-pipeline-ego-lite/).
 
-## Why 1 billion tokens matters
+## The weekly limit fills first
 
-Drawing pictures burns through tokens quickly. My free plan's weekly limit hits 100% early (it resets every week). After that I continue with "extra tokens". Extra tokens do not expire, and the 1 billion tokens from an invite go there too, so I can keep working after the weekly limit runs out.
+Illustration burns tokens fast. On the day of the self-check capture above, the free weekly limit was already at 100%, and I had used 37% of my extra tokens with 1.8B left. The weekly limit resets every week, but extra tokens do not expire. The 1 billion tokens from an invite go into extra tokens too.
 
-## How to enter the code
+So drawing did not stop on days the weekly limit ran out. In the work log above, Muse checks "weekly limit 100%" and then keeps drawing Yun Deok-gi.
+
+## Where to enter the code
 
 1. Sign up for Muse (log in with a Meta account). The 48 hours start here.
-2. Open Settings at the bottom left, and under "General", below usage, open the menu for entering an invite code.
-3. Enter **37WNA7** and confirm.
+2. Open Settings at the bottom left, and under "General", below usage, open the invite code menu.
+3. Enter **37WNA7**.
 
-The menu names are translated from the Japanese UI, so they may differ slightly in your language.
-
-If you redraw images many times, the extra tokens help right away. Once it opens where you are, enter the code before the 48 hours pass.
+The menu path is from my current account, so names may differ slightly in the Korean release.
