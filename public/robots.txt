@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://qn51z.com/sitemap-index.xml
+
+#DaumWebMasterTool:71bc9ce3e925414b19cb1ad27ebdd0a2389b053739b2ad4cf5074fade333df1b:1kNYC9tT1d+z9+cZN4i42A==
