@@ -14,6 +14,10 @@ tags:
 - Hangul jamo
 - file names
 heroImage: ../blog/obsidian-korean-folder-nfd-apfs/nfd-cover-en.jpg
+heroImages:
+- ../blog/obsidian-korean-folder-nfd-apfs/nfd-cover-en-16x9.jpg
+- ../blog/obsidian-korean-folder-nfd-apfs/nfd-cover-en-4x3.jpg
+- ../blog/obsidian-korean-folder-nfd-apfs/nfd-cover-en-1x1.jpg
 ---
 
 On August 13, the `유튜브` (YouTube) and `쓰레드` (Threads) folders under `3-Resources` disappeared from my Obsidian vault's sidebar. They hold my research notes, so files were still piling up in them. On disk, `유튜브` still had 875 notes and `쓰레드` had 84. Another Mac that opens the same vault showed all the files too.

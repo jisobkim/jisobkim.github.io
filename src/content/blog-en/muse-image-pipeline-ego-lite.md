@@ -14,6 +14,10 @@ tags:
 - AI video automation
 - image generation automation
 heroImage: ../blog/muse-image-pipeline-ego-lite/muse-cover-en.jpg
+heroImages:
+- ../blog/muse-image-pipeline-ego-lite/muse-cover-en-16x9.jpg
+- ../blog/muse-image-pipeline-ego-lite/muse-cover-en-4x3.jpg
+- ../blog/muse-image-pipeline-ego-lite/muse-cover-en-1x1.jpg
 ---
 
 These days I am making narrated videos of yadam (Korean folk tales), set in the late Joseon period. Each episode needs dozens of character illustrations, and I draw them with Muse.

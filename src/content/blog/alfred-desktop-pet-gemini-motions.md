@@ -13,6 +13,10 @@ tags:
 - AI 픽셀아트
 - Gemini 프롬프트
 heroImage: ./alfred-desktop-pet-gemini-motions/alfred-cover.jpg
+heroImages:
+- ./alfred-desktop-pet-gemini-motions/alfred-cover-16x9.jpg
+- ./alfred-desktop-pet-gemini-motions/alfred-cover-4x3.jpg
+- ./alfred-desktop-pet-gemini-motions/alfred-cover-1x1.jpg
 ---
 
 화면 구석에 집사 한 명이 서 있다. Claude Code가 생각을 시작하면 콧수염을 쓰다듬고, 도구를 돌리면 은수저를 닦고, 권한을 물어야 하면 종을 흔든다. 오류가 나면 찻잔을 떨어뜨린다. 10월 1일에 이 모션 12개를 Gemini 무료판으로 만들어 넣었다. 그날 쓴 프롬프트와 실패한 시도를 정리한다.

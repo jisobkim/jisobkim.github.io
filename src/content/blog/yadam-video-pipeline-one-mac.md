@@ -13,6 +13,10 @@ tags:
 - 유튜브 자동화
 - 야담 채널
 heroImage: ./yadam-video-pipeline-one-mac/yadam-pipeline-cover.jpg
+heroImages:
+- ./yadam-video-pipeline-one-mac/yadam-pipeline-cover-16x9.jpg
+- ./yadam-video-pipeline-one-mac/yadam-pipeline-cover-4x3.jpg
+- ./yadam-video-pipeline-one-mac/yadam-pipeline-cover-1x1.jpg
 ---
 
 > 60~80대가 틀어 두고 듣는 옛날이야기(야담) 낭독 채널을 코드로 만들고 있다. 목소리를 고른 이야기는 [무료 TTS 8개 비교](/blog/yadam-02-free-tts-pick/), 로컬 영상 모델을 시험한 이야기는 [Mac Studio에서 Wan2.2](/blog/wan22-mac-studio-mlx/)에 적었다.

@@ -13,6 +13,10 @@ tags:
 - Wan2.2 Turbo
 - METAL GPU Timeout
 heroImage: ../blog/wan22-mac-studio-mlx/wan22-cover-en.jpg
+heroImages:
+- ../blog/wan22-mac-studio-mlx/wan22-cover-en-16x9.jpg
+- ../blog/wan22-mac-studio-mlx/wan22-cover-en-4x3.jpg
+- ../blog/wan22-mac-studio-mlx/wan22-cover-en-1x1.jpg
 ---
 
 > Part of my notes on building a Korean folk-tale (yadam) narration channel.

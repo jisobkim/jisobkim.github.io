@@ -12,6 +12,10 @@ tags:
 - AI 에이전트
 - Muse 토큰
 heroImage: ./muse-invite-code/muse-invite-cover.jpg
+heroImages:
+- ./muse-invite-code/muse-invite-cover-16x9.jpg
+- ./muse-invite-code/muse-invite-cover-4x3.jpg
+- ./muse-invite-code/muse-invite-cover-1x1.jpg
 ---
 
 > 이 글에는 내 Muse 초대 코드가 들어 있다. 코드를 넣으면 넣은 사람과 나에게 각각 Muse 토큰이 들어온다.

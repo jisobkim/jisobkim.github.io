@@ -14,6 +14,10 @@ tags:
 - Claude
 - automation
 heroImage: ../blog/jev-judgment-model-in-practice/jev-cover-en.jpg
+heroImages:
+- ../blog/jev-judgment-model-in-practice/jev-cover-en-16x9.jpg
+- ../blog/jev-judgment-model-in-practice/jev-cover-en-4x3.jpg
+- ../blog/jev-judgment-model-in-practice/jev-cover-en-1x1.jpg
 ---
 
 My automation mixes steps that write and steps that choose. Summaries and scripts need writing. But deciding which page a note should merge into, whether to look at a video closely, or whether a folk tale is usable only needs one name or one number. Even so, for a long time I had Claude answer these in prose and then pulled JSON out of the text.

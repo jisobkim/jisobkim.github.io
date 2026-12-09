@@ -13,6 +13,10 @@ tags:
 - Claude
 - 자동화
 heroImage: ./jev-judgment-model-in-practice/jev-cover.jpg
+heroImages:
+- ./jev-judgment-model-in-practice/jev-cover-16x9.jpg
+- ./jev-judgment-model-in-practice/jev-cover-4x3.jpg
+- ./jev-judgment-model-in-practice/jev-cover-1x1.jpg
 ---
 
 내 자동화에는 글을 쓰는 단계와 고르는 단계가 섞여 있다. 요약이나 대본은 글을 써야 하지만, 노트를 어느 페이지에 합칠지, 이 영상을 깊게 볼지, 설화가 쓸 만한지는 답이 이름 하나나 숫자 하나면 된다. 그런데도 오랫동안 이런 일까지 Claude에게 글로 답하게 하고 그 안에서 JSON을 뽑아 썼다.

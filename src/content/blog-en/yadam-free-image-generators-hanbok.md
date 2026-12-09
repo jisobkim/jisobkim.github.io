@@ -15,6 +15,10 @@ tags:
 - face swap
 - YouTube automation
 heroImage: ../blog/yadam-free-image-generators-hanbok/yadam-free-gen-cover-en.jpg
+heroImages:
+- ../blog/yadam-free-image-generators-hanbok/yadam-free-gen-cover-en-16x9.jpg
+- ../blog/yadam-free-image-generators-hanbok/yadam-free-gen-cover-en-4x3.jpg
+- ../blog/yadam-free-image-generators-hanbok/yadam-free-gen-cover-en-1x1.jpg
 ---
 
 > I am building in code a channel that narrates yadam (Korean folk tales) for listeners in their 60s to 80s who leave it playing. The whole flow is in [A video pipeline on one Mac](/en/blog/yadam-video-pipeline-one-mac/).

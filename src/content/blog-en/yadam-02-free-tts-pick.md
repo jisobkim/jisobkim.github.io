@@ -14,6 +14,10 @@ tags:
 - sentence pauses
 - AI narration
 heroImage: ../blog/yadam-02-free-tts-pick/yadam-02-cover-en.jpg
+heroImages:
+- ../blog/yadam-02-free-tts-pick/yadam-02-cover-en-16x9.jpg
+- ../blog/yadam-02-free-tts-pick/yadam-02-cover-en-4x3.jpg
+- ../blog/yadam-02-free-tts-pick/yadam-02-cover-en-1x1.jpg
 ---
 
 > I am building, in code, a channel that narrates old Korean folk tales (yadam) for listeners in their 60s to 80s who leave it playing in the background. Each episode runs about an hour and ends on its own, with no teaser for the next one.

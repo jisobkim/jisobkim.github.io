@@ -13,6 +13,10 @@ tags:
 - Wan2.2 Turbo
 - METAL GPU Timeout
 heroImage: ./wan22-mac-studio-mlx/wan22-cover.jpg
+heroImages:
+- ./wan22-mac-studio-mlx/wan22-cover-16x9.jpg
+- ./wan22-mac-studio-mlx/wan22-cover-4x3.jpg
+- ./wan22-mac-studio-mlx/wan22-cover-1x1.jpg
 ---
 
 > 야담 낭독 채널 제작기의 한 편이다.

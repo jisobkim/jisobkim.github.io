@@ -18,7 +18,7 @@ type Props = Omit<CollectionEntry<'blog'>['data'], 'tags'> & {
 	headings?: MarkdownHeading[];
 };
 
-const { title, description, pubDate, updatedDate, heroImage, lang = 'ko', alt, series, tags = [], headings = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroImages, lang = 'ko', alt, series, tags = [], headings = [] } = Astro.props;
 // 소제목이 둘 이상일 때만 목차를 둔다
 const showToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >= 2;
 ---
@@ -26,7 +26,7 @@ const showToc = headings.filter((h) => h.depth === 2 || h.depth === 3).length >=
 <!doctype html>
 <html lang={lang}>
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} lang={lang} alt={alt} article={{ published: pubDate, modified: updatedDate }} />
+		<BaseHead title={title} description={description} image={heroImage} lang={lang} alt={alt} article={{ published: pubDate, modified: updatedDate, images: heroImages }} />
 	</head>
 
 	<body>

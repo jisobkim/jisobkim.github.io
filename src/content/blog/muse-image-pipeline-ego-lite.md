@@ -13,6 +13,10 @@ tags:
 - AI 영상 자동화
 - 이미지 생성 자동화
 heroImage: ./muse-image-pipeline-ego-lite/muse-cover.jpg
+heroImages:
+- ./muse-image-pipeline-ego-lite/muse-cover-16x9.jpg
+- ./muse-image-pipeline-ego-lite/muse-cover-4x3.jpg
+- ./muse-image-pipeline-ego-lite/muse-cover-1x1.jpg
 ---
 
 요즘 조선 후기를 배경으로 한 옛날이야기(야담) 낭독 영상을 만들고 있다. 편마다 인물 삽화가 수십 장 들어가는데, 그림은 Muse로 그린다.

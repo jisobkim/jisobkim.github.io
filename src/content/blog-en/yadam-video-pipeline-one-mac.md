@@ -14,6 +14,10 @@ tags:
 - YouTube automation
 - folk tale narration channel
 heroImage: ../blog/yadam-video-pipeline-one-mac/yadam-pipeline-cover-en.jpg
+heroImages:
+- ../blog/yadam-video-pipeline-one-mac/yadam-pipeline-cover-en-16x9.jpg
+- ../blog/yadam-video-pipeline-one-mac/yadam-pipeline-cover-en-4x3.jpg
+- ../blog/yadam-video-pipeline-one-mac/yadam-pipeline-cover-en-1x1.jpg
 ---
 
 > I am building a channel in code that narrates yadam (Korean folk tales) for listeners in their 60s to 80s who leave it playing in the background. How I picked the voice is in [Comparing 8 free TTS engines](/en/blog/yadam-02-free-tts-pick/), and my test of a local video model is in [Wan2.2 on a Mac Studio](/en/blog/wan22-mac-studio-mlx/).

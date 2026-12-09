@@ -15,6 +15,10 @@ tags:
 - App Store review
 - indie development
 heroImage: ../../blog/weaverlet/making-of/weaverlet-cover-en.png
+heroImages:
+- ../../blog/weaverlet/making-of/weaverlet-cover-en-16x9.jpg
+- ../../blog/weaverlet/making-of/weaverlet-cover-en-4x3.jpg
+- ../../blog/weaverlet/making-of/weaverlet-cover-en-1x1.jpg
 ---
 
 Weaverlet is a Markdown note app for the Mac that I built. It opens the folder you already use as is, and lets you read, search, and edit. I made the first commit on October 24 and submitted 1.0.2 to App Store review on November 14. It is now available for free. As of November 26 there are 487 commits.

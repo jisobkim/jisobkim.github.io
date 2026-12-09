@@ -10,6 +10,8 @@ const schema = ({ image }: SchemaContext) =>
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		heroImage: z.optional(image()),
+		// 구조화 데이터용 16:9, 4:3, 1:1 표지 (Google 권장). 화면에는 heroImage만 쓴다
+		heroImages: z.array(image()).optional(),
 		tags: z.array(z.string()).default([]),
 	});
 

@@ -14,6 +14,10 @@ tags:
 - App Store 심사
 - 개인 개발
 heroImage: ./making-of/weaverlet-cover.png
+heroImages:
+- ./making-of/weaverlet-cover-16x9.jpg
+- ./making-of/weaverlet-cover-4x3.jpg
+- ./making-of/weaverlet-cover-1x1.jpg
 ---
 
 Weaverlet은 내가 만든 Mac용 Markdown 노트 앱이다. 이미 쓰고 있는 폴더를 그대로 열어서 읽고, 찾고, 고친다. 10월 24일에 첫 커밋을 했고 11월 14일에 1.0.2를 App Store 심사에 냈다. 지금은 무료로 공개 중이다. 11월 26일까지 커밋은 487개다.

@@ -13,6 +13,10 @@ tags:
 - 자모 분리
 - 파일 이름
 heroImage: ./obsidian-korean-folder-nfd-apfs/nfd-cover.jpg
+heroImages:
+- ./obsidian-korean-folder-nfd-apfs/nfd-cover-16x9.jpg
+- ./obsidian-korean-folder-nfd-apfs/nfd-cover-4x3.jpg
+- ./obsidian-korean-folder-nfd-apfs/nfd-cover-1x1.jpg
 ---
 
 8월 13일, Obsidian vault의 `3-Resources` 아래에서 `유튜브`와 `쓰레드` 폴더가 사이드바에서 사라졌다. 리서치 노트를 모아 두는 폴더라 파일은 계속 쌓이는 중이었다. 디스크에는 `유튜브`에 노트 875개, `쓰레드`에 84개가 그대로 있었다. 같은 vault를 보는 다른 Mac에서도 파일은 다 보였다.

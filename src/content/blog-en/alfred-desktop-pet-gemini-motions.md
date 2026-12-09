@@ -15,6 +15,10 @@ tags:
 - AI pixel art
 - Gemini prompt
 heroImage: ../blog/alfred-desktop-pet-gemini-motions/alfred-cover-en.jpg
+heroImages:
+- ../blog/alfred-desktop-pet-gemini-motions/alfred-cover-en-16x9.jpg
+- ../blog/alfred-desktop-pet-gemini-motions/alfred-cover-en-4x3.jpg
+- ../blog/alfred-desktop-pet-gemini-motions/alfred-cover-en-1x1.jpg
 ---
 
 A butler stands in the corner of my screen. When Claude Code starts thinking, he strokes his mustache. When it runs a tool, he polishes a silver spoon. When it needs a permission, he rings a bell. When an error happens, he drops his teacup. On October 1, I made these 12 motions with the free version of Gemini and added them. This post covers the prompts I used that day and the attempts that failed.

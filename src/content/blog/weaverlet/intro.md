@@ -12,6 +12,10 @@ tags:
 - Obsidian 대안
 - 개인 개발
 heroImage: ./intro/weaverlet-intro-cover.png
+heroImages:
+- ./intro/weaverlet-intro-cover-16x9.jpg
+- ./intro/weaverlet-intro-cover-4x3.jpg
+- ./intro/weaverlet-intro-cover-1x1.jpg
 ---
 
 Weaverlet은 내가 혼자 만들고 있는 Mac용 Markdown 노트 앱이다. 이미 쓰고 있는 노트 폴더를 그대로 열어서 읽고, 찾고, 고친다. Mac App Store에서 무료로 받을 수 있고, 가입도 데이터 수집도 없다. 이 글은 앱을 처음 보는 사람을 위해 왜 만들었고, 지금 무엇을 하고, 어디로 가려는지를 한 번에 정리한 것이다.

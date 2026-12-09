@@ -17,6 +17,10 @@ tags:
 - NSPrintOperation
 - Weaverlet
 heroImage: ../blog/tauri-2-macos-traps/tauri-traps-cover-en.jpg
+heroImages:
+- ../blog/tauri-2-macos-traps/tauri-traps-cover-en-16x9.jpg
+- ../blog/tauri-2-macos-traps/tauri-traps-cover-en-4x3.jpg
+- ../blog/tauri-2-macos-traps/tauri-traps-cover-en-1x1.jpg
 ---
 
 [Weaverlet](/en/blog/weaverlet/intro/) is a Markdown note app I built with Tauri 2. React draws the screen and Rust does the heavy work. I shipped it to the Mac App Store in a month, and much of that time went not into features but into the border where macOS meets Tauri. Here are three of those spots. Each started from one setting or one function, and none of them could be worked out from the docs alone.

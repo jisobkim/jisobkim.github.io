@@ -13,6 +13,10 @@ tags:
 - AI agent
 - Muse tokens
 heroImage: ../blog/muse-invite-code/muse-invite-cover-en.jpg
+heroImages:
+- ../blog/muse-invite-code/muse-invite-cover-en-16x9.jpg
+- ../blog/muse-invite-code/muse-invite-cover-en-4x3.jpg
+- ../blog/muse-invite-code/muse-invite-cover-en-1x1.jpg
 ---
 
 > This post contains my Muse invite code. If you enter it, both you and I receive Muse tokens.

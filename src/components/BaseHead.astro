@@ -12,7 +12,7 @@ interface Props {
 	lang?: Lang;
 	// 다른 언어판 주소. 없으면 hreflang·자동 이동을 하지 않는다
 	alt?: string;
-	article?: { published: Date; modified?: Date };
+	article?: { published: Date; modified?: Date; images?: ImageMetadata[] };
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -29,7 +29,7 @@ const ld = article && {
 	datePublished: article.published.toISOString(),
 	dateModified: (article.modified ?? article.published).toISOString(),
 	author: { '@type': 'Person', name: 'JISUB KIM', url: new URL('/about/', Astro.site).href },
-	image: imageURL?.href,
+	image: article.images?.length ? article.images.map((i) => new URL(i.src, Astro.url).href) : imageURL?.href,
 };
 const koURL = lang === 'ko' ? canonicalURL : alt && new URL(alt, Astro.site);
 const enURL = lang === 'en' ? canonicalURL : alt && new URL(alt, Astro.site);

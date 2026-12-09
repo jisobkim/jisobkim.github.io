@@ -13,6 +13,10 @@ tags:
 - Obsidian alternative
 - indie development
 heroImage: ../../blog/weaverlet/intro/weaverlet-intro-cover-en.png
+heroImages:
+- ../../blog/weaverlet/intro/weaverlet-intro-cover-en-16x9.jpg
+- ../../blog/weaverlet/intro/weaverlet-intro-cover-en-4x3.jpg
+- ../../blog/weaverlet/intro/weaverlet-intro-cover-en-1x1.jpg
 ---
 
 Weaverlet is a Markdown note app for Mac that I build on my own. It opens the note folder you already have, so you can read, search and edit it as is. It is free on the Mac App Store, with no sign-up and no data collection. This post is for people seeing the app for the first time: why I made it, what it does now, and where it is going.

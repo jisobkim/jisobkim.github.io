@@ -15,6 +15,10 @@ tags:
 - NSPrintOperation
 - Weaverlet
 heroImage: ./tauri-2-macos-traps/tauri-traps-cover.jpg
+heroImages:
+- ./tauri-2-macos-traps/tauri-traps-cover-16x9.jpg
+- ./tauri-2-macos-traps/tauri-traps-cover-4x3.jpg
+- ./tauri-2-macos-traps/tauri-traps-cover-1x1.jpg
 ---
 
 [Weaverlet](/blog/weaverlet/intro/)은 Tauri 2로 만든 Markdown 노트 앱이다. 화면은 React, 무거운 일은 Rust가 맡는다. 한 달 만에 Mac App Store에 냈는데, 그 사이 시간을 많이 쓴 곳은 기능보다 macOS와 Tauri가 만나는 경계였다. 셋을 골라 적는다. 셋 다 설정 한 줄이나 함수 하나에서 시작했고, 문서만 읽어서는 알 수 없었다.

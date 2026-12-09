@@ -13,6 +13,10 @@ tags:
 - 얼굴 교체
 - 유튜브 자동화
 heroImage: ./yadam-free-image-generators-hanbok/yadam-free-gen-cover.jpg
+heroImages:
+- ./yadam-free-image-generators-hanbok/yadam-free-gen-cover-16x9.jpg
+- ./yadam-free-image-generators-hanbok/yadam-free-gen-cover-4x3.jpg
+- ./yadam-free-image-generators-hanbok/yadam-free-gen-cover-1x1.jpg
 ---
 
 > 60~80대가 틀어 두고 듣는 옛날이야기(야담) 낭독 채널을 코드로 만들고 있다. 전체 흐름은 [맥 한 대로 돌리는 영상 파이프라인](/blog/yadam-video-pipeline-one-mac/)에 적었다.

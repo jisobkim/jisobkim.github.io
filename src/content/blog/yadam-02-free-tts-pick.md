@@ -13,6 +13,10 @@ tags:
 - 문장 쉼
 - AI 낭독
 heroImage: ./yadam-02-free-tts-pick/yadam-02-cover.jpg
+heroImages:
+- ./yadam-02-free-tts-pick/yadam-02-cover-16x9.jpg
+- ./yadam-02-free-tts-pick/yadam-02-cover-4x3.jpg
+- ./yadam-02-free-tts-pick/yadam-02-cover-1x1.jpg
 ---
 
 > 60~80대가 틀어 두고 듣는 옛날이야기 낭독 채널을 코드로 만들고 있다. 한 편이 한 시간 안팎이고, 다음 편 예고 없이 한 편으로 끝난다.
