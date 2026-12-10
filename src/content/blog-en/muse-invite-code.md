@@ -1,20 +1,20 @@
 ---
-title: 'Meta Muse token usage: how many tokens an image request takes, the Korea launch,
-  and invite code 37WNA7'
-description: Meta Muse launched in Korea on December 10. From the token logs my video
-  pipeline kept while drawing with Muse, I worked out how many tokens one image request
-  takes. Also invite code 37WNA7, worth 1 billion tokens if entered within 48 hours
-  of signing up.
+title: 'Meta Muse invite code 37WNA7: how to enter it for 1 billion tokens, and real
+  token usage'
+description: Enter Meta Muse invite code 37WNA7 in settings within 48 hours of signing
+  up and you get 1 billion tokens. Where to enter it in the iPhone app, step by step,
+  and how many image requests 1 billion tokens covered in my video pipeline.
 pubDate: '2026-12-08'
 updatedDate: '2026-12-10'
 tags:
-- Meta Muse
-- Muse tokens
-- Muse usage
 - Muse invite code
+- Meta Muse invite code
+- Muse referral code
+- Muse 1 billion tokens
 - 37WNA7
+- Meta Muse
 - Muse Korea launch
-- image generation
+- Muse token usage
 heroImage: ../blog/muse-invite-code/muse-invite-cover-en.jpg
 heroImages:
 - ../blog/muse-invite-code/muse-invite-cover-en-16x9.jpg
@@ -26,11 +26,31 @@ heroImages:
 
 Meta's AI agent Muse launched in Korea on December 10 ([Hankyung, December 10](https://www.hankyung.com/article/202612100622i), in Korean). It follows the US in September and Japan in October.
 
-Since November I have used the Japanese version of Muse to draw characters for narrated folk-tale videos. A pipeline calls Muse through browser automation. I described that setup in [Building an image pipeline with Muse and no API](/en/blog/muse-image-pipeline-ego-lite/). This post is about the token logs that pipeline left behind. I wanted to know how many image requests the 1 billion tokens from an invite code actually buy.
+Muse has friend invite codes. If a new user enters a code within 48 hours of signing up, the new user and the code owner each get 1 billion Muse tokens.
 
-**Invite code: 37WNA7**
+**Muse invite code: 37WNA7**
 
-## Asking Muse how many tokens are left
+## How to enter the invite code
+
+The invite screen says: "If a friend signs up and uses the code in settings within 48 hours, you and your friend each get 1 billion Muse tokens." As of December 10 this code has 16 uses left, and 14 people have used it. My account is in Korean, so the screenshots show Korean labels.
+
+![Muse invite screen (Korean UI): invite code 37WNA7, a copy referral link button, and the 48-hour, 1 billion token terms](<../blog/muse-invite-code/muse-invite-dialog.png>)
+
+These steps are from the iPhone app (Muse v19.1.0).
+
+1. Install the Muse app and sign up with a Meta account. The 48 hours start at sign-up.
+2. Open the menu with the ☰ button at the top left of the chat screen and tap the gear at the bottom left of the menu to open settings. Scroll down. Between "Alarms" and "Data management" there is "Use referral code" with a gift box icon.
+3. Tap it to open the "Use invite code" screen, and enter **37WNA7**.
+
+![Muse iPhone app (Korean UI): opening settings from the gear at the bottom left of the menu, scrolling down and tapping Use referral code opens the Use invite code screen. My account already used a code, so it says the referral code was already used](<../blog/muse-invite-code/muse-app-referral-code.gif>)
+
+The last screen says "referral code already used" because my account already used one. A new account that has not used a code gets an input field there. Each account can enter a code once.
+
+## How far 1 billion tokens go
+
+Since November I have used the Japanese version of Muse to draw characters for narrated folk-tale videos. A pipeline calls Muse through browser automation. I described that setup in [Building an image pipeline with Muse and no API](/en/blog/muse-image-pipeline-ego-lite/). From the token logs that pipeline left behind, I worked out how many image requests 1 billion tokens covers.
+
+### Asking Muse how many tokens are left
 
 Muse has no API for usage. So at the start and end of each drawing step, the pipeline opens a new side chat and asks Muse directly.
 
@@ -64,7 +84,7 @@ def parse_tokens(text: str) -> int | None:
 
 Each episode collects the results in `art/usage.jsonl` as lines like `{"at": "start", "tokens": 793000000}`. Resolution is the problem. Below 1 billion, Muse answers in 1M steps. Above 1 billion, it answers like `1.9B`, in 100M steps. So I left out the episodes where the balance was above 1 billion.
 
-## Tokens per episode
+### Tokens per episode
 
 The drawing step runs several times per episode. The first run draws most of the scenes, and later runs redraw a few images that need fixes. I added up the start-to-end differences within each episode and divided by the number of requests in that episode (lines in `prompts.jsonl`, redraws included).
 
@@ -82,7 +102,7 @@ The early episodes (early November) took 0.15 to 0.25M per request. From ep20 on
 
 By this range, 1 billion tokens is about 1,200 to 6,600 requests. Short requests land near the top, and requests with several reference images near the bottom. In our pipeline that is 4 to 37 episodes.
 
-## A switch for when tokens run out
+### A switch for when tokens run out
 
 By late November one episode took close to 200 million tokens. The extra tokens went down fast, so I added a switch that turns Muse off. If the file `state/muse-off` exists, the drawing step uses another tool in place of Muse.
 
@@ -99,14 +119,12 @@ The results were good. Muse checks its own output after drawing. Below, I asked 
 
 ![Muse reporting what went wrong after drawing and asking for the next step with buttons](<../blog/muse-invite-code/muse-selfcheck-en.png>)
 
-## Invite code terms
+## FAQ
 
-These are the terms on the invite screen in settings. If a friend signs up and enters the code in settings within 48 hours, the friend and I each get 1 billion Muse tokens. After 48 hours the code cannot be entered. The code has a fixed number of uses: 25 were left as of December 8. Five people have used it so far.
+**Are Muse tokens money?** No. They are usage inside Muse only and cannot be transferred.
 
-Tokens are usage inside Muse only. They are not money and cannot be transferred. The free weekly limit resets every week, but invite tokens go into extra tokens and do not expire. The numbers in the table above are this extra-token balance.
+**When do the 1 billion invite tokens expire?** The usage box in settings lists extra tokens as "no expiry". They are counted apart from the free weekly limit, which resets every week. Once the weekly limit is used up, usage comes out of extra tokens.
 
-1. Sign up for Muse (log in with a Meta account). The 48 hours start here.
-2. Open settings at the bottom left, and open the invite code menu under usage in "General".
-3. Enter **37WNA7**.
+**What happens after 48 hours?** You can no longer enter a code. The invite screen says "within 48 hours of signing up".
 
-Menu names are from my Japanese account, so the Korean version may label them a little differently.
+**What does the referral link do?** "Copy referral link" on the invite screen copies a short message, the code 37WNA7, and the sign-up address `muse.ai/join`. The address has no code in it, so even after signing up through the link you enter the code in settings.
