@@ -1,6 +1,6 @@
 ---
-title: 'Meta Muse invite code 37WNA7: how to enter it for 1 billion tokens, and real
-  token usage'
+title: 'Muse invite code 37WNA7: how to get 1 billion Meta Muse tokens, and real token
+  usage'
 description: Enter Meta Muse invite code 37WNA7 in settings within 48 hours of signing
   up and you get 1 billion tokens. Where to enter it in the iPhone app, step by step,
   and how many image requests 1 billion tokens covered in my video pipeline.
@@ -30,7 +30,7 @@ Muse has friend invite codes. If a new user enters a code within 48 hours of sig
 
 **Muse invite code: 37WNA7**
 
-## How to enter the invite code
+## How to enter a Muse invite code (iPhone app)
 
 The invite screen says: "If a friend signs up and uses the code in settings within 48 hours, you and your friend each get 1 billion Muse tokens." As of December 10 this code has 16 uses left, and 14 people have used it. My account is in Korean, so the screenshots show Korean labels.
 
