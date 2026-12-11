@@ -1,11 +1,12 @@
 ---
-title: 'Muse invite code 37WNA7: how to get 1 billion Meta Muse tokens, and real token
-  usage'
-description: Enter Meta Muse invite code 37WNA7 in settings within 48 hours of signing
-  up and you get 1 billion tokens. Where to enter it in the iPhone app, step by step,
-  and how many image requests 1 billion tokens covered in my video pipeline.
+title: 'Muse invite code 37WNA7 (closed): how to get 1 billion Meta Muse tokens, and
+  real token usage'
+description: Invite code 37WNA7 reached its 30-use limit on December 11 and is closed.
+  Enter a Meta Muse invite code in settings within 48 hours of signing up and you
+  get 1 billion tokens. Where to enter it in the iPhone app, step by step, and how
+  many image requests 1 billion tokens covered in my video pipeline.
 pubDate: '2026-12-08'
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-11'
 tags:
 - Muse invite code
 - Meta Muse invite code
@@ -15,12 +16,14 @@ tags:
 - Meta Muse
 - Muse Korea launch
 - Muse token usage
-heroImage: ../blog/muse-invite-code/muse-invite-cover-en.jpg
+heroImage: ../blog/muse-invite-code/muse-invite-closed.jpg
 heroImages:
-- ../blog/muse-invite-code/muse-invite-cover-en-16x9.jpg
-- ../blog/muse-invite-code/muse-invite-cover-en-4x3.jpg
-- ../blog/muse-invite-code/muse-invite-cover-en-1x1.jpg
+- ../blog/muse-invite-code/muse-invite-closed-16x9.jpg
+- ../blog/muse-invite-code/muse-invite-closed-4x3.jpg
+- ../blog/muse-invite-code/muse-invite-closed-1x1.jpg
 ---
+
+> **Closed (2026-12-11)**: invite code 37WNA7 has reached its 30-use limit and no longer works. Entering it gives no tokens. The steps below work the same with anyone else's code.
 
 > This post contains my Muse invite code. If you enter it, both you and I get Muse tokens.
 
@@ -28,11 +31,11 @@ Meta's AI agent Muse launched in Korea on December 10 ([Hankyung, December 10](h
 
 Muse has friend invite codes. If a new user enters a code within 48 hours of signing up, the new user and the code owner each get 1 billion Muse tokens.
 
-**Muse invite code: 37WNA7**
+**Muse invite code: 37WNA7** (closed December 11)
 
 ## How to enter a Muse invite code (iPhone app)
 
-The invite screen says: "If a friend signs up and uses the code in settings within 48 hours, you and your friend each get 1 billion Muse tokens." As of December 10 this code has 16 uses left, and 14 people have used it. My account is in Korean, so the screenshots show Korean labels.
+The invite screen says: "If a friend signs up and uses the code in settings within 48 hours, you and your friend each get 1 billion Muse tokens." On December 11 all 30 uses were taken, and the invite screen now says "no invites left". My account is in Korean, so the screenshots show Korean labels.
 
 ![Muse invite screen (Korean UI): invite code 37WNA7, a copy referral link button, and the 48-hour, 1 billion token terms](<../blog/muse-invite-code/muse-invite-dialog.png>)
 
@@ -40,7 +43,7 @@ These steps are from the iPhone app (Muse v19.1.0).
 
 1. Install the Muse app and sign up with a Meta account. The 48 hours start at sign-up.
 2. Open the menu with the ☰ button at the top left of the chat screen and tap the gear at the bottom left of the menu to open settings. Scroll down. Between "Alarms" and "Data management" there is "Use referral code" with a gift box icon.
-3. Tap it to open the "Use invite code" screen, and enter **37WNA7**.
+3. Tap it to open the "Use invite code" screen, and enter the invite code you received.
 
 ![Muse iPhone app (Korean UI): opening settings from the gear at the bottom left of the menu, scrolling down and tapping Use referral code opens the Use invite code screen. My account already used a code, so it says the referral code was already used](<../blog/muse-invite-code/muse-app-referral-code.gif>)
 
