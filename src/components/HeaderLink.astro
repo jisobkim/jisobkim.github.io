@@ -8,8 +8,8 @@ const { href, icon, class: className, ...props } = Astro.props;
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
 const subpath = pathname.match(/[^\/]+/g);
 const trim = (p: string): string => p.replace(/\/$/, '');
-const isActive =
-	href === pathname || href === '/' + (subpath?.[0] || '') || (typeof href === 'string' && href.startsWith('/en') && trim(href) === trim(Astro.url.pathname));
+const h = typeof href === 'string' ? trim(href) : href;
+const isActive = h === trim(Astro.url.pathname) || h === '/' + (subpath?.[0] || '');
 ---
 
 <a

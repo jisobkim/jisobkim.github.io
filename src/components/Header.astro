@@ -21,10 +21,10 @@ const p = prefix(lang);
 			{SITE_TITLE}
 		</a>
 		<div class="-mx-2 flex w-full items-center gap-0.5 overflow-x-auto whitespace-nowrap md:w-auto">
-			<HeaderLink href={`${p}/series`} icon="layout-grid">{UI[lang].series}</HeaderLink>
-			<HeaderLink href={`${p}/tools/nfc-nfd`} icon="tool">{UI[lang].tools}</HeaderLink>
+			<HeaderLink href={`${p}/series/`} icon="layout-grid">{UI[lang].series}</HeaderLink>
+			<HeaderLink href={`${p}/tools/nfc-nfd/`} icon="tool">{UI[lang].tools}</HeaderLink>
 			<HeaderLink href={lang === 'en' ? '/weaverlet/' : '/weaverlet/ko/'} icon="notebook">Weaverlet</HeaderLink>
-			<HeaderLink href={`${p}/about`} icon="user">About</HeaderLink>
+			<HeaderLink href={`${p}/about/`} icon="user">About</HeaderLink>
 			<a
 				href={switchHref}
 				hreflang={other}
