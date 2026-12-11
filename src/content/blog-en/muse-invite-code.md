@@ -82,7 +82,7 @@ def parse_tokens(text: str) -> int | None:
     return round(max(vals)) if vals else None
 ```
 
-Each episode collects the results in `art/usage.jsonl` as lines like `{"at": "start", "tokens": 793000000}`. Resolution is the problem. Below 1 billion, Muse answers in 1M steps. Above 1 billion, it answers like `1.9B`, in 100M steps. So I left out the episodes where the balance was above 1 billion.
+Each episode collects the results in `art/usage.jsonl` as lines like `{"at": "start", "tokens": 793000000}`. Below 1 billion, Muse answers in 1M steps. Above 1 billion, it only answers in 100M steps, like `1.9B`. So I left out the episodes where the balance was above 1 billion.
 
 ### Tokens per episode
 

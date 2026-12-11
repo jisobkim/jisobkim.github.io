@@ -81,7 +81,7 @@ def parse_tokens(text: str) -> int | None:
     return round(max(vals)) if vals else None
 ```
 
-결과는 편마다 `art/usage.jsonl`에 `{"at": "start", "tokens": 793000000}` 형태로 쌓인다. 해상도가 문제다. 잔량이 10억보다 적으면 1M 단위로 답하지만, 10억을 넘으면 `1.9B`처럼 1억 단위로 뭉개진다. 그래서 잔량이 10억을 넘었던 편은 계산에서 뺐다.
+결과는 편마다 `art/usage.jsonl`에 `{"at": "start", "tokens": 793000000}` 형태로 쌓인다. 잔량이 10억보다 적을 때는 1M 단위로 알려 주는데, 10억을 넘으면 `1.9B`처럼 1억 단위로만 알려 준다. 그래서 잔량이 10억을 넘었던 편은 계산에서 뺐다.
 
 ### 편마다 쓴 토큰
 
