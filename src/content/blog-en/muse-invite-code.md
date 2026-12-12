@@ -23,7 +23,7 @@ heroImages:
 - ../blog/muse-invite-code/muse-invite-closed-1x1.jpg
 ---
 
-> **Closed (2026-12-11)**: invite code 37WNA7 has reached its 30-use limit and no longer works. Entering it gives no tokens. The steps below work the same with anyone else's code.
+> On December 11, invite code 37WNA7 reached its 30-use limit. A sincere thank you to the thirty of you who used it. The code no longer gives tokens, but the steps below work the same with anyone else's code.
 
 > This post contains my Muse invite code. If you enter it, both you and I get Muse tokens.
 
